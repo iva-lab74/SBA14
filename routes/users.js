@@ -66,7 +66,21 @@ router.get('/me', authMiddleware, (req, res) => {
 
 });
 
+//start it off
+const passport = require('passport');
 
+router.get('/auth/github',
+    passport.authenticate('github', { scope: ['user:email'] })
+);
+
+//callback route
+router.get('/auth/github/callback',
+    passport.authenticate('github', { session: false, failureRedirect: '/' }),
+    (req, res) => {
+        const token = signToken(req.user);
+        res.redirect(`http://localhost:3000/?token=${token}`);
+    }
+);
 
 module.exports = router;
 
