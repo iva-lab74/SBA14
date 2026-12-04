@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema({
     githubId: {
         type: String,
     },
+    
 
 }, { timestamps: true });
 
