@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const bookmarkRoutes = require('./routes/bookmarks');
 const express = require('express');
 const connectDB = require('./config/db');
 const passport = require('./config/passport');
@@ -16,6 +17,8 @@ app.use(passport.initialize());
 //router
 const userRoutes = require('./routes/users');
 app.use('/api/users', userRoutes);
+
+app.use('/api/bookmarks', bookmarkRoutes);
 
 //call DB
 connectDB();
